@@ -1,0 +1,23 @@
+# Strictly disable script and binary execution inside legacy uploads directory
+Options -ExecCGI -Indexes
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(?i:php[0-9]?|phtml|phar|phps|pht|shtml|cgi|pl|py|rb|sh|bash|exe|dll|bat|cmd|msi|vbs|js|mjs|cjs|svg|svgz|html?|xhtml|asp|aspx|jsp|htaccess|htpasswd|ini|env|config)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
